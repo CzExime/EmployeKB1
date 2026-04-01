@@ -1,5 +1,6 @@
 #include "Employee.hpp"
 
+void PrintEarningInfo(const Employee* obj);
 
 int main()
 {
@@ -14,8 +15,17 @@ int main()
 	std::cout << two.toString();
 	*/
 
-	Employee one("Alex", 1000);
-	std::cout << one.toString();
+	SalariedEmpoyee Ione("Alex", 2500);
+	SalariedCommissionEmployee Oone("Felix", 435500, 25000 ,0.88);
+
+	EarningServis a, b;
+	a.StartEarning(&Ione);
+	b.StartEarning(&Oone);
 
 	return 0;
+}
+
+void PrintEarningInfo(const Employee* obj)
+{
+	std::cout << obj->PrintEarning();
 }

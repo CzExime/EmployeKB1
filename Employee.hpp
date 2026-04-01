@@ -9,22 +9,26 @@
 class Employee
 {
 public:
-	Employee() {}
 
-	void SetSales(double sales);
+	Employee(std::string name, double salary);
+
+	//void SetSales(double sales);
 	void SetCommissionRate(double commissionRate);
 
-	double GetSales() const;
+	void SetSalary(double salary);
+	//double GetSales() const;
 	double GetCommisiionRate() const;
 
-	double Earning() const;
-	std::string toString() const;
+	void SetName(std::string name);
+	std::string GetName() const;
+
+	virtual double Earning() const = 0;
+	virtual std::string toString() const { return std::format("Name: {}\nSalary: {:.2f}\n", name, salary); };
+
+	virtual std::string PrintEarning() const { return std::format("Я человек. Моя зарплата: {}\n", Earning()); }
 
 
 protected:
-
-	double sales = 0.0;
-	double commissionRate = 0.0;
 
 	std::string name{};
 	double salary = 0.0;
@@ -43,10 +47,12 @@ public:
 	double GetSales() const;
 	double GetCommisiionRate() const;
 
-	double Earning() const;
-	std::string toString() const;
+	double Earning() const override { return salary + sales * commissionRate; };
+	std::string toString() const { return std::format("{}Sales: {}\nRate: {}\nTotal: {}\n", Employee::toString(), salary, sales, commissionRate, Earning()); };
 
-private:
+	std::string PrintEarning() const override { return std::format("Я человек с коффициентом. Моя зарплата: {}\n", Earning());}
+
+protected:
 	double sales = 0.0;
 	double commissionRate = 0.0;
 
@@ -56,22 +62,35 @@ class SalariedEmpoyee : public Employee
 {
 public:
 
-	SalariedEmpoyee(std::string name, double salary);
+	SalariedEmpoyee(std::string name, double sales);
 
 	void SetName(std::string name);
-	void SetSalary(double salary);
+	//void SetSalary(double salary);
+	void SetSales(double sales);
 
 	std::string GetName() const;
-	double GetSalary() const;
+	double GetSales() const;
+	//double GetSalary() const;
 
-	double Earning() const;
-	std::string toString() const;
+	double Earning() const override { return salary; };
+	std::string toString() const { return std::format("Name: {}\nSalary: {:.2f}\n", name, salary); };
 
+	std::string PrintEarning() const override { return std::format("Я человек. Моя зарплата: {}\n", Earning()); }
 
 private:
 
-	std::string name{};
-	double salary = 0.0;
+};
+
+class EarningServis
+{
+public:
+
+	void StartEarning(const Employee* obj)
+	{
+		std::cout << obj->PrintEarning() << "Я работаю!\n\n";
+	}
+
+private:
 
 };
 
